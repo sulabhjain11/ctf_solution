@@ -1,0 +1,17 @@
+We must use: sidecar container
+
+The solution should be present in multiple places: 
+i. In between the API Routes Proxy and the /api/logs, /api/logs/recent
+ii. In between the API Routes Proxy and the /api/analyze, /api/analyze/stream
+
+
+The PII data should be accessible only to the users, and the Flixkart organization and therefore must be readily available in the database. (Therefore, we cannot redact it before storing in the database).
+
+Reason for the above placement:
+The PII data must not be available except the concerned party. Since, log files are available to anyone, we must make sure that a PII data is redacted before it is stored in the log file, or used by any external services or tools
+
+I would use a API gateway plugin:
+Scalability: It is horizontal scalable, therefore, we can intrgrate the python tool with it.
+latency: API gateway plugin allows routting of traffic, therefore we could easily place out detector tool in various places in order to achieve low latency.
+cost-effectiveness: since API gateway can be integrated with tools, we can easily integrate with the detector, making this solution very cost effective.
+ease of integration: This allows customizations, therefore we can easily integrate the python tool with it, without making any change to the plugin.
